@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gard-gs"
+version = "0.1.0"
+description = "Models, rendering and evaluation code of GARD-GS"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+dependencies = [
+    "gsplat==1.5.3",
+    "imageio",
+    "imageio-ffmpeg",
+    "lpips",
+    "matplotlib",
+    "numpy<2",
+    "open3d==0.18.0",       # 0.20 cannot fuse distant surfaces
+    "opencv-python<4.12",   # newer releases need numpy 2
+    "plyfile",
+    "scipy",
+    "torch>=2.1",
+    "torchmetrics",
+    "torchvision",
+    "tqdm",
+    "trimesh",
+    "tyro",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["gard*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
